@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter Tabs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="converter.css"> 
+</head>
+<body>
+
+    <div class="converter-card">
+        <h1>🌡 Temperature Converter</h1>
+        <p>Select the starting and desired conversion units below.</p>
+
+        <div class="input-group">
+            <label for="tempInput">Enter Temperature:</label>
+            <input type="number" id="tempInput" placeholder="0">
+        </div>
+
+        <div class="conversion-group">
+            
+            <div class="unit-selector">
+                <h3>Convert FROM:</h3>
+                <div class="tab-container" id="fromUnits">
+                    <input type="radio" id="fromC" name="fromUnit" value="celsius" checked>
+                    <label for="fromC" class="tab-label">°C</label>
+
+                    <input type="radio" id="fromF" name="fromUnit" value="fahrenheit">
+                    <label for="fromF" class="tab-label">°F</label>
+
+                    <input type="radio" id="fromK" name="fromUnit" value="kelvin">
+                    <label for="fromK" class="tab-label">K</label>
+                </div>
+            </div>
+
+            <div class="unit-selector">
+                <h3>Convert TO:</h3>
+                <div class="tab-container" id="toUnits">
+                    <input type="radio" id="toC" name="toUnit" value="celsius">
+                    <label for="toC" class="tab-label">°C</label>
+
+                    <input type="radio" id="toF" name="toUnit" value="fahrenheit" checked>
+                    <label for="toF" class="tab-label">°F</label>
+
+                    <input type="radio" id="toK" name="toUnit" value="kelvin">
+                    <label for="toK" class="tab-label">K</label>
+                </div>
+            </div>
+        </div>
+
+        <button id="convertBtn" onclick="convertTemperature()">Convert</button>
+
+        <div class="result-area">
+            <p>Converted Temperature:</p>
+            <div id="resultOutput" class="output-value">--</div>
+        </div>
+    </div>
+
+    <script>
+        function convertTemperature() {
+            const input = document.getElementById('tempInput').value;
+            const outputElement = document.getElementById('resultOutput');
+            
+            // Get selected radio button value for 'fromUnit' and 'toUnit'
+            const fromUnit = document.querySelector('input[name="fromUnit"]:checked').value;
+            const toUnit = document.querySelector('input[name="toUnit"]:checked').value;
+            
+            if (input === '' || isNaN(input)) {
+                outputElement.textContent = 'Invalid Input';
+                return;
+            }
+
+            const temp = parseFloat(input);
+            let result;
+            let baseCelsius; // Base unit for calculation
+
+            // Step 1: Convert input to base Celsius
+            if (fromUnit === 'celsius') {
+                baseCelsius = temp;
+            } else if (fromUnit === 'fahrenheit') {
+                baseCelsius = (temp - 32) * (5 / 9);
+            } else if (fromUnit === 'kelvin') {
+                baseCelsius = temp - 273.15;
+            }
+
+            // Step 2: Convert base Celsius to target unit
+            if (toUnit === 'celsius') {
+                result = baseCelsius;
+            } else if (toUnit === 'fahrenheit') {
+                result = (baseCelsius * 9 / 5) + 32;
+            } else if (toUnit === 'kelvin') {
+                result = baseCelsius + 273.15;
+            }
+
+            // Step 3: Format and display
+            let unitSymbol = '';
+            if (toUnit === 'celsius') unitSymbol = '°C';
+            else if (toUnit === 'fahrenheit') unitSymbol = '°F';
+            else if (toUnit === 'kelvin') unitSymbol = ' K';
+
+            outputElement.textContent = result.toFixed(2) + unitSymbol;
+        }
+    </script>
+
+</body>
+</html>

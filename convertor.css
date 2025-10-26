@@ -1,0 +1,201 @@
+/*
+ * ATTRACTIVE & COLOURFUL CSS FOR TEMP CONVERTER WITH TABS (converter.css)
+ * Focus: Vibrant colors, deeper shadows, and clear tab styling.
+ */
+
+/* --- Custom Variables & Global Resets --- */
+:root {
+    /* Slightly adjusted palette for more vibrancy */
+    --color-primary: #8e44ad;     /* A richer Purple */
+    --color-secondary: #00bcd4;   /* A brighter Cyan/Teal */
+    --color-accent-light: #e0f7fa; /* Light accent for backgrounds */
+    --color-text-dark: #2c3e50;   /* Darker text for contrast */
+    --color-text-medium: #555;    /* Medium text for paragraphs */
+    --color-card-bg: #ffffff;    
+    --color-input-border: #bdc3c7;
+    --color-hover-bg: #eceff1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    /* More vibrant gradient */
+    background: linear-gradient(135deg, #a879e6 0%, #6f42c1 100%); 
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    min-height: 100vh;      
+    color: var(--color-text-medium); /* Default text color */
+}
+
+/* --- Converter Card Styling --- */
+.converter-card {
+    background-color: var(--color-card-bg);
+    padding: 45px; /* Increased padding */
+    border-radius: 18px; /* More rounded corners */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); /* Deeper shadow */
+    width: 100%;
+    max-width: 480px; /* Slightly wider */
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.6); /* Subtle light border */
+}
+
+.converter-card h1 {
+    color: var(--color-primary);
+    margin-bottom: 12px;
+    font-size: 2.2em; /* Larger title */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05); /* Subtle text shadow */
+}
+
+.converter-card p {
+    margin-bottom: 35px; /* More space */
+    color: var(--color-text-medium);
+    font-size: 1.1em;
+}
+
+/* --- Input Group Styling --- */
+.input-group {
+    margin-bottom: 35px; /* More space */
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 700; /* Bolder label */
+    margin-bottom: 8px;
+    color: var(--color-text-dark); /* Darker label for contrast */
+    font-size: 1.1em;
+}
+
+#tempInput {
+    width: 100%;
+    padding: 12px 18px; /* Larger input field */
+    border: 2px solid var(--color-input-border);
+    border-radius: 10px; /* More rounded input */
+    font-size: 1.2em;
+    color: var(--color-text-dark);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#tempInput:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2); /* Soft focus ring */
+}
+
+/* --- Unit Selector Tabs Styling --- */
+.conversion-group {
+    display: flex;
+    justify-content: space-around; /* Adjusted spacing */
+    gap: 25px; /* Increased gap */
+    margin-bottom: 40px; /* More space */
+    text-align: left;
+}
+
+.unit-selector {
+    flex: 1;
+    min-width: 150px; /* Ensure tabs don't get too small */
+}
+
+.unit-selector h3 {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--color-text-dark);
+}
+
+.tab-container {
+    display: flex;
+    border: 2px solid var(--color-input-border); /* Thicker border for definition */
+    border-radius: 12px; /* More rounded container */
+    overflow: hidden; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08); /* Subtle shadow for tab group */
+}
+
+.tab-container input[type="radio"] {
+    display: none;
+}
+
+.tab-label {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px; /* More padding */
+    cursor: pointer;
+    background-color: var(--color-accent-light); /* Light accent background */
+    color: var(--color-text-dark);
+    transition: background-color 0.3s, color 0.3s, transform 0.1s ease-out;
+    font-weight: 600;
+    border-right: 1px solid rgba(0, 0, 0, 0.1); /* Clearer separator */
+}
+
+.tab-label:last-child {
+    border-right: none;
+}
+
+.tab-label:hover {
+    background-color: #d1edef; /* Lighter hover for contrast */
+    transform: scale(1.02); /* Slight scale on hover */
+}
+
+/* ACTIVE (CHECKED) Tab Style - The most attractive part */
+.tab-container input[type="radio"]:checked + .tab-label {
+    background-color: var(--color-secondary); /* Bright Cyan background */
+    color: var(--color-white);                /* White text */
+    font-weight: 700;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2); /* Inner shadow for depth */
+    border-color: var(--color-secondary); /* Border matches background */
+    transform: scale(1.05); /* More pronounced scale */
+}
+
+/* --- Convert Button Styling --- */
+#convertBtn {
+    width: 100%;
+    padding: 15px; /* Larger button */
+    background-color: var(--color-primary); 
+    color: var(--color-white);
+    border: none;
+    border-radius: 10px; /* More rounded */
+    font-size: 1.3em; /* Larger text */
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(var(--color-primary-rgb), 0.3); /* Button shadow */
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+/* For button shadow to work properly (assuming --color-primary-rgb is defined) */
+body {
+    --color-primary-rgb: 142, 68, 173; /* RGB equivalent of #8e44ad */
+}
+
+
+#convertBtn:hover {
+    background-color: #7b329c; /* Darker purple on hover */
+    transform: translateY(-3px) scale(1.01); /* More pronounced lift */
+    box-shadow: 0 12px 20px rgba(var(--color-primary-rgb), 0.4); /* Enhanced shadow on hover */
+}
+
+/* --- Result Area Styling --- */
+.result-area {
+    margin-top: 40px; /* More space */
+    padding-top: 25px;
+    border-top: 2px solid #f0f0f0; /* Thicker, softer divider */
+}
+
+.result-area p {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--color-text-dark);
+    font-size: 1.1em;
+}
+
+.output-value {
+    font-size: 3em; /* Significantly larger result */
+    font-weight: 800; /* Extra bold */
+    color: var(--color-secondary); /* Vibrant Cyan for result */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for legibility */
+}
